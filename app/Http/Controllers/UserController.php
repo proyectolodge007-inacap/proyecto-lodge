@@ -26,11 +26,9 @@ class UserController extends Controller
 
         /** @var User $user */
         $user = Auth::user();
-
-        // Crear token Sanctum
-        $token = $user->createToken('api')->plainTextToken;
-
+        $token = $user->createToken('api')->plainTextToken;#crea token de Sactum
         // Respuesta JSON con token + usuario
+        
         return response()->json([
             'token' => $token,
             'user' => $user
